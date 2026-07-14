@@ -9,8 +9,7 @@ from database import engine, SessionLocal
 import models
 from routers import habits, focus
 from routers.habits import HABITS
-from routers.focus import CATEGORIES
-
+from routers.focus import DEFAULT_CATEGORIES
 models.Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="LifeOS API", version="1.0.0")
@@ -56,7 +55,7 @@ def weekly_dashboard():
 
         focus_summary = {
             c: round(sum(e.hours for e in week_focus if e.category == c), 1)
-            for c in CATEGORIES
+            for c in DEFAULT_CATEGORIES
         }
 
         return {
